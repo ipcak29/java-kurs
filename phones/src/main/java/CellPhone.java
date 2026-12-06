@@ -21,6 +21,10 @@ public class CellPhone extends Phone {
 
     @Override
     public void displayCallHistory() {
-        callHistory.forEach(System.out::println);
+        callHistory.stream().forEach(System.out::println);
+    }
+
+    protected List<String> getCallHistory(){
+        return List.copyOf(callHistory);
     }
 }
