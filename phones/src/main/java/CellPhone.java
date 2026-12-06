@@ -21,6 +21,7 @@ public class CellPhone extends Phone {
 
     @Override
     public void displayCallHistory() {
+        System.out.println("Dzwoniono z komórki");
         callHistory.forEach(System.out::println);
     }
 

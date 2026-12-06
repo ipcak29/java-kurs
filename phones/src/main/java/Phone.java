@@ -28,6 +28,7 @@ public class Phone {
     }
 
     public void displayCallHistory() {
+        System.out.println("Dzwonie z telefonu: ");
         System.out.println("Brak historii");
     }
 }
