@@ -2,7 +2,7 @@ import java.awt.*;
 import java.util.List;
 import java.util.Optional;
 
-public class Smartphone extends CellPhone{
+public class Smartphone extends CellPhone {
     private final List<Person> contacts;
 
     public Smartphone(String communicationInterface, Color color, List<Person> contacts) {
@@ -12,17 +12,17 @@ public class Smartphone extends CellPhone{
 
     @Override
     public void displayCallHistory() {
-        getCallHistory().stream().forEach(number -> {
+        getCallHistory().forEach(number -> {
             Optional<Person> matchingContact = contacts.stream()
                     .filter(person -> person.getPhoneNumber().equals(number))
                     .findFirst();
 
-            if (matchingContact.isPresent()){
+            if (matchingContact.isPresent()) {
                 Person contact = matchingContact.get();
                 System.out.println(contact.getFirstName() + " "
                         + contact.getLastName() + " "
                         + contact.getPhoneNumber());
-            }else {
+            } else {
                 System.out.println("Nie ma takiego kontaktu: " + number);
             }
         });

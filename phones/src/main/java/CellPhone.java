@@ -12,19 +12,19 @@ public class CellPhone extends Phone {
 
     @Override
     public void call(String number) throws InvalidPhoneNumberException {
-        if (callHistory.size() == 10){
+        if (callHistory.size() == 10) {
             throw new CallHistoryException("Historia połączeń jest pełna");
         }
         super.call(number);
         callHistory.add(number);
-        }
+    }
 
     @Override
     public void displayCallHistory() {
-        callHistory.stream().forEach(System.out::println);
+        callHistory.forEach(System.out::println);
     }
 
-    protected List<String> getCallHistory(){
+    protected List<String> getCallHistory() {
         return List.copyOf(callHistory);
     }
 }

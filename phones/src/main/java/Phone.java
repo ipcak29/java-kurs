@@ -1,12 +1,7 @@
 import java.awt.*;
 
 public class Phone {
-    private final String communicationInterface;
-    private final Color color;
-
     public Phone(String communicationInterface, Color color) {
-        this.communicationInterface = communicationInterface;
-        this.color = color;
     }
 
     public void call(String number) throws InvalidPhoneNumberException {
@@ -32,8 +27,7 @@ public class Phone {
         System.out.println("Dzwonię na numer: " + number);
     }
 
-    public void displayCallHistory(){
+    public void displayCallHistory() {
         System.out.println("Brak historii");
     }
 }
-
