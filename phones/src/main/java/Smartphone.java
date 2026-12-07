@@ -23,7 +23,6 @@ public class Smartphone extends CellPhone {
                         + contact.getLastName() + " "
                         + contact.getPhoneNumber());
             } else {
-                System.out.println("Dzwonie z smartfona: ");
                 System.out.println("Nie ma takiego kontaktu: " + number);
             }
         });
