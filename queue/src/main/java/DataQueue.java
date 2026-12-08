@@ -1,9 +1,9 @@
-import java.util.ArrayDeque;
+import java.util.LinkedList;
 import java.util.Queue;
 
 public class DataQueue {
     private final int capacity;
-    private final Queue<Integer> queue = new ArrayDeque<>();
+    private final Queue<Integer> queue = new LinkedList<>();
 
     public DataQueue(int quantity) {
         this.capacity = quantity;
