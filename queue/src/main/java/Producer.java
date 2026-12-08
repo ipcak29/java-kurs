@@ -13,6 +13,7 @@ public class Producer implements Runnable{
             try {
                 Thread.sleep(ThreadLocalRandom.current().nextInt(100, 200));
                 dataQueue.put(i);
+                System.out.println("Produkuje " + Thread.currentThread().getName() + " " + i);
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }

@@ -15,7 +15,7 @@ public class Consumer implements Runnable{
                     break;
                 }
 
-                System.out.println(Thread.currentThread().getName()+ " " + item);
+                System.out.println("Consuming " + Thread.currentThread().getName()+ " " + item);
                 Thread.sleep(1000);
             }
 
