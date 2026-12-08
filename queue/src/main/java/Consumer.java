@@ -14,7 +14,8 @@ public class Consumer implements Runnable{
                 if (item == -1){
                     break;
                 }
-                System.out.println(item);
+
+                System.out.println(Thread.currentThread().getName()+ " " + item);
                 Thread.sleep(1000);
             }
 
