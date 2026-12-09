@@ -12,10 +12,11 @@ public class Consumer implements Runnable{
                 int item = dataQueue.take();
 
                 if (item == -1){
+                    System.out.println(Thread.currentThread().getName() + " kończy prace");
                     break;
                 }
 
-                System.out.println("Consuming " + Thread.currentThread().getName()+ " " + item);
+                System.out.println( Thread.currentThread().getName()+ " pobrał element: " + item);
                 Thread.sleep(1000);
             }
 
