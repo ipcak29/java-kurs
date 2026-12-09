@@ -1,24 +1,23 @@
+import java.util.concurrent.*;
+
 public class Main {
     public static void main(String[] args) {
         DataQueue dataQueue = new DataQueue(5);
+        ExecutorService executor = Executors.newFixedThreadPool(4);
 
-        Thread producer = new Thread(new Producer(dataQueue));
+        CompletableFuture<Void> producerTask = CompletableFuture.runAsync(new Producer(dataQueue), executor);
 
-        Thread consumer = new Thread(new Consumer(dataQueue));
-        Thread consumer2 = new Thread(new Consumer(dataQueue));
-        Thread consumer3 = new Thread(new Consumer(dataQueue));
-
-        producer.start();
-        consumer.start();
-        consumer2.start();
-        consumer3.start();
+        executor.execute(new Consumer(dataQueue));
+        executor.execute(new Consumer(dataQueue));
+        executor.execute(new Consumer(dataQueue));
 
         try {
-            producer.join();
+            producerTask.join();
             dataQueue.put(-1);
             dataQueue.put(-1);
             dataQueue.put(-1);
-        } catch (InterruptedException e) {
+            executor.shutdown();
+        } catch (InterruptedException | CompletionException e) {
             throw new RuntimeException(e);
         }
     }

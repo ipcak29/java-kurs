@@ -18,6 +18,7 @@ public class DataQueue {
         lock.lock();
         try {
             while (queue.size() == capacity) {
+                System.out.println(Thread.currentThread().getName() + " kolejka pełna, czekam na miejsce");
                 notFull.await();
             }
 
@@ -33,7 +34,7 @@ public class DataQueue {
         lock.lock();
         try {
             while (queue.isEmpty()) {
-                System.out.println("kolejka pusta, czekam na element");
+                System.out.println(Thread.currentThread().getName() + " kolejka pusta, czekam na element");
                 notEmpty.await();
             }
 
